@@ -1,0 +1,15 @@
+FROM golang:alpine AS build
+
+WORKDIR /usr/src/app
+
+COPY ./code/example-backend/ .
+
+RUN go build
+
+FROM scratch
+EXPOSE 8080
+ENV REQUEST_ORIGIN=http://localhost:5001
+
+COPY --from=build /usr/src/app/server /app
+
+CMD ["./app"]

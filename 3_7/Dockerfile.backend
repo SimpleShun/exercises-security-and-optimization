@@ -8,7 +8,7 @@ WORKDIR /usr/src/app
 
 COPY ./code/example-backend/ .
 
-RUN go build && adduser appuser && rm -rf ./cache
+RUN go build && adduser -D appuser && rm -rf ./cache
 
 USER appuser
 
