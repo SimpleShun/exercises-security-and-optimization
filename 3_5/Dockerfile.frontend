@@ -1,0 +1,25 @@
+# use here COPY 1_12 .
+
+FROM ubuntu:latest
+EXPOSE 5001
+
+#ENV REACT_APP_BACKEND_URL=http://localhost:8080
+
+WORKDIR /usr/src/app
+
+RUN apt-get update && apt-get install -y curl
+RUN curl -sL https://deb.nodesource.com/setup_16.x | bash
+RUN apt install -y nodejs
+
+# COPY ~/Projects/exercises-docker-basics/1_12/ .
+
+COPY ./code/example-frontend/ .
+
+RUN npm install
+
+RUN npm run build && npm install -g serve
+
+RUN useradd -m appuser
+USER appuser
+
+CMD ["serve","-s","-l","5001","build"]
