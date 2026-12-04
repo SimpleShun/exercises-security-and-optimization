@@ -2,15 +2,14 @@ FROM node:16 as build-stage
 
 WORKDIR /usr/src/app
 COPY ./code/example-frontend/ .
+ENV REACT_APP_BACKEND_URL=http://localhost:8080
 
 RUN	npm install && npm run build
 
 FROM node:alpine
 EXPOSE 5001
-ENV REACT_APP_BACKEND_URL=http://localhost:8080
 
-COPY --from=build-stage /usr/src/app/build /app/build
-WORKDIR /app
+COPY --from=build-stage /usr/src/app/build /build
 
 RUN adduser -D appuser && npm install -g serve
 USER appuser

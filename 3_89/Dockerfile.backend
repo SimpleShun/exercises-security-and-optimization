@@ -10,6 +10,6 @@ FROM scratch
 EXPOSE 8080
 ENV REQUEST_ORIGIN=http://localhost:5001
 
-COPY --from=build /usr/src/app/server /app
+COPY --from=build /usr/src/app/server /
 
-CMD ["./app"]
+CMD ["/server"]
