@@ -3,7 +3,7 @@
 FROM ubuntu:latest
 EXPOSE 5001
 
-#ENV REACT_APP_BACKEND_URL=http://localhost:8080
+ENV REACT_APP_BACKEND_URL=http://localhost:8080
 
 WORKDIR /usr/src/app
 COPY ./code/example-frontend/ .
