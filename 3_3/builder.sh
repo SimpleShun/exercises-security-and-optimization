@@ -1,5 +1,5 @@
 #!/bin/bash
-set -x
+set -e
 
 # use ./builder.sh ghrepo-link dockerhub-link
 if [ "$#" -ne 2 ]; then
